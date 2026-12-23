@@ -3,3 +3,6 @@
 .audio-settings .audio-option{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:.78rem;color:#a6c0c3}
 .audio-settings .audio-option input[type="range"]{flex:1;accent-color:#f0b45a}
 .audio-settings .audio-option input[type="checkbox"]{accent-color:#44d4c5}
+
+.intro-panel:after{pointer-events:none}
+.intro-panel button{position:relative;z-index:1}
