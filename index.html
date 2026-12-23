@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071421">
+<title>沪轨 · 上海地铁驾驶模拟器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="menuView" class="view active">
+    <header class="masthead"><div class="brand-mark">沪<span>轨</span></div><div><p class="eyebrow">SHANGHAI METRO DRIVER</p><h1>上海地铁驾驶模拟器</h1><p class="subhead">把握制动距离，准点停靠每一座车站。</p></div></header>
+    <div class="menu-grid"><div class="panel intro-panel"><div class="line-art"><span></span><i></i><b></b></div><h2>准备出发</h2><p>选择一条线路，驾驶列车从始发站一路驶向终点。加速、滑行、制动，最后在站台有效范围内稳稳停下。</p><button id="beginBtn" class="primary wide">选择线路 <span>→</span></button><div class="tip">键盘 <kbd>W</kbd>/<kbd>↑</kbd> 加速 · <kbd>S</kbd>/<kbd>↓</kbd> 制动 · <kbd>Space</kbd> 开门</div></div><div class="panel stats-panel"><div class="stat"><strong id="lineCount">—</strong><span>条可驾驶线路</span></div><div class="stat"><strong>2D</strong><span>Canvas 驾驶视角</span></div><div class="stat"><strong>Web Audio</strong><span>原创合成音效</span></div><div class="control-card audio-settings"><div><b>音频设置</b><small>首次点击后启用声音</small></div><label class="switch"><input id="menuMute" type="checkbox"><span></span></label><label class="audio-option">总音量 <input id="volumeSlider" type="range" min="0" max="100" value="70"></label><label class="audio-option"><input id="musicToggle" type="checkbox" checked> 背景音乐</label><label class="audio-option"><input id="sfxToggle" type="checkbox" checked> 音效</label></div></div></div>
+    <footer><span>离线运行 · 数据硬编码</span><span>上海城市线网驾驶练习</span></footer>
+  </section>
+  <section id="routeView" class="view"><div class="topbar"><button class="icon-btn backBtn" data-back="menuView">←</button><div><p class="eyebrow">STEP 01 / 02</p><h2>选择驾驶线路</h2></div><button id="routeMute" class="icon-btn" aria-label="静音">◖</button></div><div id="routeGrid" class="route-grid"></div></section>
+  <section id="directionView" class="view"><div class="topbar"><button class="icon-btn backBtn" data-back="routeView">←</button><div><p class="eyebrow">STEP 02 / 02</p><h2 id="directionTitle">选择行驶方向</h2></div><button id="directionMute" class="icon-btn">◖</button></div><div id="directionBody" class="direction-body"></div></section>
+  <section id="driveView" class="view drive-view"><div class="drive-shell"><canvas id="driveCanvas"></canvas><div class="hud-top"><div class="route-chip"><span id="hudLineDot"></span><b id="hudLine">线路</b><span id="hudDirection">方向</span></div><div class="next-chip"><small>下一站</small><strong id="hudNext">—</strong><span id="hudDistance">— km</span></div><button id="pauseBtn" class="icon-btn dark">Ⅱ</button></div><div class="hud-bottom"><div class="speed-box"><span>当前速度</span><strong id="hudSpeed">0</strong><em>km/h</em><div class="speed-track"><i id="speedFill"></i></div><small id="speedLimit">限速 80</small></div><div class="progress-box"><div><span id="hudStation">始发站</span><span id="hudRunTime">00:00</span></div><div class="progress-track"><i id="progressFill"></i></div><small id="hudMileage">0.0 / 0.0 km</small></div></div><div id="warning" class="warning"></div><div class="drive-controls"><button id="brakeBtn" class="control-btn brake"><span>↓</span><b>制动</b><small>S / ↓</small></button><button id="doorBtn" class="control-btn door"><span>▣</span><b>开门</b><small>Space</small></button><button id="throttleBtn" class="control-btn throttle"><span>↑</span><b>加速</b><small>W / ↑</small></button></div></div></section>
+  <section id="resultView" class="view"><div class="result-wrap"><div class="result-head"><p class="eyebrow">RUN COMPLETE</p><h1>运行结束</h1><p id="resultSubtitle">本次驾驶记录</p></div><div class="score-hero"><div class="score-ring"><strong id="totalScore">—</strong><span>/ 100</span></div><div><span class="grade-label">综合评价</span><h2 id="totalGrade">—</h2><p id="resultNote">—</p></div></div><div id="resultStats" class="result-stats"></div><div><h3>各站评分</h3><div id="stationResults" class="station-results"></div></div><div class="result-actions"><button id="againBtn" class="primary">再跑一次</button><button id="homeBtn" class="secondary">返回主菜单</button></div></div></section>
+  <div id="scoreModal" class="modal hidden"><div class="modal-card score-card"><div class="modal-kicker">到站记录 · <span id="scoreStation">—</span></div><div class="modal-score"><strong id="stationScore">—</strong><span>分</span></div><h2 id="stationGrade">—</h2><p id="stationReason">—</p><div id="scoreBreakdown" class="score-breakdown"></div><button id="continueBtn" class="primary wide">关门，继续运行 <span>→</span></button></div></div>
+  <div id="pauseModal" class="modal hidden"><div class="modal-card pause-card"><p class="eyebrow">PAUSED</p><h2>列车已暂停</h2><button id="resumeBtn" class="primary wide">继续驾驶</button><button id="restartBtn" class="secondary wide">重新开始</button><button id="quitBtn" class="text-btn wide">返回主菜单</button></div></div>
+</div>
+<script src="routes.js"></script><script src="sim.js"></script><script src="audio.js"></script><script src="app.js"></script>
+</body></html>
